@@ -1,0 +1,152 @@
+# ============================================================
+# 🔹 ARCHIVOS COMUNES
+# ============================================================
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+*.user
+*.suo
+*.cache
+*.vspscc
+*.vssscc
+*.dbmdl
+*.db
+*.sqlite
+*.sqlite3
+*.pdb
+*.obj
+*.dll
+*.exe
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+*.npy
+*.npz
+*.pkl
+*.h5
+*.csv
+*.mp4
+*.avi
+*.jpg
+*.jpeg
+*.png
+*.bmp
+
+# ============================================================
+# 🔹 PYTHON / FASTAPI / BACKEND
+# ============================================================
+# Entornos virtuales
+venv/
+ENV/
+.env/
+.env
+.venv/
+
+# Cache y bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de configuración o secretos
+*.pem
+*.key
+*.crt
+*.json
+instance/
+config/
+secret_*.py
+
+# Archivos generados
+*.log
+*.coverage
+htmlcov/
+.coverage
+.pytest_cache/
+.mypy_cache/
+
+# ============================================================
+# 🔹 .NET / C# / API
+# ============================================================
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Archivos de usuario
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+.vscode/
+*.psess
+*.vsp
+*.vsmdi
+TestResult*/
+TestResults/
+
+# Archivos de publicación
+PublishProfiles/
+wwwroot/
+appsettings.Development.json
+appsettings.Local.json
+
+# ============================================================
+# 🔹 ANGULAR / FRONTEND
+# ============================================================
+# Dependencias y builds
+node_modules/
+dist/
+tmp/
+temp/
+out-tsc/
+.cache/
+.angular/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Archivos de entorno y configuración sensible
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# ============================================================
+# 🔹 SISTEMA OPERATIVO
+# ============================================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.nfs*
+
+# ============================================================
+# 🔹 IDEs / EDITORES
+# ============================================================
+# Visual Studio Code
+.vscode/
+.history/
+*.code-workspace
+
+# JetBrains (PyCharm, Rider, WebStorm)
+.idea/
+*.iml

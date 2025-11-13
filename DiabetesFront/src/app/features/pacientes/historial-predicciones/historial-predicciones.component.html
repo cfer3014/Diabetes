@@ -1,0 +1,85 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>📋 Historial de Predicciones</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <mat-progress-bar *ngIf="cargando" mode="indeterminate"></mat-progress-bar>
+      
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" class="full-width">
+          <!-- Fecha -->
+          <ng-container matColumnDef="fechaPrediccion">
+            <th mat-header-cell *matHeaderCellDef>Fecha</th>
+            <td mat-cell *matCellDef="let element">
+              {{ element.fechaPrediccion | date: 'short' }}
+            </td>
+          </ng-container>
+
+          <!-- Glucosa -->
+          <ng-container matColumnDef="glucosa">
+            <th mat-header-cell *matHeaderCellDef>Glucosa</th>
+            <td mat-cell *matCellDef="let element">
+              {{ element.glucosa }} mg/dL
+            </td>
+          </ng-container>
+
+          <!-- IMC -->
+          <ng-container matColumnDef="imc">
+            <th mat-header-cell *matHeaderCellDef>IMC</th>
+            <td mat-cell *matCellDef="let element">
+              {{ element.imc }}
+            </td>
+          </ng-container>
+
+          <!-- Predicción -->
+          <ng-container matColumnDef="prediccion">
+            <th mat-header-cell *matHeaderCellDef>Predicción</th>
+            <td mat-cell *matCellDef="let element">
+              <mat-chip-set>
+                <mat-chip [style.background-color]="obtenerColorPrediccion(element.prediccion)"
+                          class="prediction-chip">
+                  {{ element.prediccion }}
+                </mat-chip>
+              </mat-chip-set>
+            </td>
+          </ng-container>
+
+          <!-- Probabilidad -->
+          <ng-container matColumnDef="probabilidad">
+            <th mat-header-cell *matHeaderCellDef>Probabilidad</th>
+            <td mat-cell *matCellDef="let element">
+              {{ (element.probabilidad * 100).toFixed(2) }}%
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<style>
+  .container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  .prediction-chip {
+    color: white !important;
+    font-weight: bold;
+  }
+</style>

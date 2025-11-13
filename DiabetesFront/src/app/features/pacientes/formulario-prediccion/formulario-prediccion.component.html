@@ -1,0 +1,151 @@
+<div class="container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title>🏥 Predicción de Riesgo de Diabetes</mat-card-title>
+      <mat-card-subtitle>Ingresa los datos del paciente</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div fxLayout="row wrap" fxLayoutGap="20px">
+          <!-- Glucosa -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>Glucosa (mg/dL)</mat-label>
+            <input matInput type="number" formControlName="glucosa" />
+            <mat-error *ngIf="form.get('glucosa')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Presión Arterial -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>Presión Arterial (mmHg)</mat-label>
+            <input matInput type="number" formControlName="presionArterial" />
+            <mat-error *ngIf="form.get('presionArterial')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Espesor de Piel -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>Espesor de Piel (mm)</mat-label>
+            <input matInput type="number" formControlName="espesorPiel" />
+            <mat-error *ngIf="form.get('espesorPiel')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Insulina -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>Insulina (μU/mL)</mat-label>
+            <input matInput type="number" formControlName="insulina" />
+            <mat-error *ngIf="form.get('insulina')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- IMC -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>IMC (kg/m²)</mat-label>
+            <input matInput type="number" formControlName="imc" />
+            <mat-error *ngIf="form.get('imc')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Historial Genético -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>Historial Genético (0-1)</mat-label>
+            <input matInput type="number" step="0.001" formControlName="historialGenético" />
+            <mat-error *ngIf="form.get('historialGenético')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Edad -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>Edad (años)</mat-label>
+            <input matInput type="number" formControlName="edad" />
+            <mat-error *ngIf="form.get('edad')?.hasError('required')">
+              Requerido
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Paciente ID -->
+          <mat-form-field fxFlex="calc(50% - 10px)">
+            <mat-label>ID Paciente</mat-label>
+            <input matInput type="number" formControlName="pacienteId" />
+          </mat-form-field>
+        </div>
+
+        <!-- Botones -->
+        <div fxLayout="row" fxLayoutGap="10px" class="mt-20">
+          <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+            <mat-spinner *ngIf="cargando" diameter="20" class="spinner"></mat-spinner>
+            {{ cargando ? 'Procesando...' : 'Realizar Predicción' }}
+          </button>
+          <button mat-stroked-button type="button" (click)="limpiar()">
+            Limpiar
+          </button>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <div *ngIf="resultado" class="resultado-card mt-30">
+        <mat-card class="resultado">
+          <mat-card-header [style.border-left]="'5px solid ' + obtenerColorRiesgo(resultado.prediccion)">
+            <mat-card-title class="resultado-titulo">
+              {{ resultado.prediccion === 'Alto' ? '⚠️ RIESGO ALTO' :
+                resultado.prediccion === 'Medio' ? '⚠️ RIESGO MEDIO' : '✅ RIESGO BAJO' }}
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p><strong>Probabilidad:</strong> {{ (resultado.probabilidad * 100).toFixed(2) }}%</p>
+            <p><strong>Fecha:</strong> {{ resultado.fechaPrediccion | date: 'short' }}</p>
+            <p><strong>Mensaje:</strong> {{ resultado.mensaje }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<style>
+  .container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    margin-top: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .mt-20 {
+    margin-top: 20px;
+  }
+
+  .mt-30 {
+    margin-top: 30px;
+  }
+
+  .resultado-card {
+    margin-top: 30px;
+  }
+
+  .resultado {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+  }
+
+  .resultado-titulo {
+    color: white;
+    font-size: 24px;
+  }
+
+  .spinner {
+    display: inline-block;
+    margin-right: 10px;
+  }
+</style>
